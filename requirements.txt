@@ -1,0 +1,7 @@
+huggingface_hub>=0.34
+numpy>=2.0
+Pillow>=10.4
+matplotlib>=3.9
+rasterio>=1.4.0
+certifi>=2024.0
+ultralytics
