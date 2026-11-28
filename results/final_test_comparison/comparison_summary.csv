@@ -1,0 +1,4 @@
+method,precision,recall,f1,predictions,matched,false_positives,false_negatives
+standard,0.3211,0.3554,0.3374,12599,4045,8554,7336
+tiled,0.1815,0.4358,0.2563,27331,4960,22371,6421
+hybrid,0.3027,0.3658,0.3313,13755,4163,9592,7218

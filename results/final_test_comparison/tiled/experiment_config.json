@@ -1,0 +1,13 @@
+{
+  "method": "tiled_inference_plus_full",
+  "weights": "/Users/Christine/Documents/ML Crater Detection/ML-Crater-Detection/runs/crater/baseline_smoke-2/weights/best.pt",
+  "split": "test",
+  "tile_size": 256,
+  "overlap": 0.5,
+  "global_box_nms_iou": 0.5,
+  "input_size": 512,
+  "confidence": 0.1,
+  "match_mask_iou": 0.5,
+  "max_det": 500,
+  "notes": "Compare against evaluate.py with same weights/split/conf/match IoU."
+}
