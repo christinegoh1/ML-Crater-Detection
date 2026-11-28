@@ -1,0 +1,8 @@
+group_type,group,total_gt,matched_gt,recall,mean_mask_iou_matched,mean_visible_center_error_px_matched,mean_catalog_center_error_px_matched
+size,small,1064,462,0.4342,0.686,1.741,1.749
+size,medium,1127,526,0.4667,0.712,2.787,2.791
+size,large,236,121,0.5127,0.747,6.566,6.577
+edge,interior,2015,965,0.4789,0.705,2.575,2.577
+edge,edge_touching,412,144,0.3495,0.708,4.023,4.065
+catalog_truncation,complete,2221,1040,0.4683,0.704,2.646,2.647
+catalog_truncation,truncated,206,69,0.335,0.718,4.528,4.624

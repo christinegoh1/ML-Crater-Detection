@@ -1,0 +1,27 @@
+{
+  "split": "val",
+  "images_evaluated": 20,
+  "ground_truth_instances": 2427,
+  "predicted_instances": 2234,
+  "matched_instances": 921,
+  "false_positives": 1313,
+  "false_negatives": 1506,
+  "precision_at_fixed_threshold": 0.4123,
+  "recall_at_fixed_threshold": 0.3795,
+  "confidence_threshold": 0.1,
+  "mask_match_iou_threshold": 0.5,
+  "size_bins_px": {
+    "small": "< 16",
+    "medium": "[16, 48)",
+    "large": ">= 48"
+  },
+  "edge_margin_px": 0,
+  "catalog_centers_attached": 2427,
+  "notes": [
+    "Fixed-threshold one-to-one mask matching; not mAP.",
+    "Edge-touching is a proxy for boundary truncation.",
+    "YOLO labels derive from approximate catalog circles, not hand-traced rims.",
+    "Catalog centers, when available, may be outside the image for truncated craters.",
+    "Center errors are reported only for successfully matched objects."
+  ]
+}
