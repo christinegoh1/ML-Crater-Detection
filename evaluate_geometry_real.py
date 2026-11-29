@@ -1,9 +1,9 @@
 """E4 + E5 on real YOLO predictions: crater-center error of every estimator on matched predicted masks.
 
 Usage:
-    python evaluate_geometry_real.py --run runs/crater/evaluation_val_2 --out results/geometry/real_val
+    python evaluate_geometry_real.py --run runs/crater/evaluation_val_2 --out geometry_results
     (later, once test masks exist)
-    python evaluate_geometry_real.py --run <test run dir> --out results/geometry/real_test \
+    python evaluate_geometry_real.py --run <test run dir> --out geometry_results_test \
         --threshold <spread_over_r value frozen from validation>
 
 Inputs (written by evaluate.py): per_crater.csv, predictions.csv, predicted_masks/*.png
@@ -76,7 +76,7 @@ def score_mask(mask, tx, ty, r_true, seed=0, n_boot=30):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="runs/crater/evaluation_val_2")
-    ap.add_argument("--out", default="results/geometry/real_val")
+    ap.add_argument("--out", default="geometry_results")
     ap.add_argument("--threshold", type=float, default=None,
                     help="frozen spread_over_r threshold (from validation); if set, retention is reported")
     ap.add_argument("--min_iou", type=float, default=0.5)
