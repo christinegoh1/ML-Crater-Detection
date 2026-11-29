@@ -1,6 +1,6 @@
 """E1-E3 (+ synthetic E5): controlled geometry experiments on synthetic clipped craters.
 
-Usage: python run_geometry_experiments.py --n 300 --seed 0 --out results/geometry
+Usage: python run_geometry_experiments.py --n 300 --seed 0 --out geometry_results
 
 Methods (same masks, same seeds for every method):
     A1 bbox midpoint | A2 mask centroid | B circle (all pts) | C ellipse (all pts)
@@ -86,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=300, help="craters per visible-fraction cell")
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", default="results/geometry")
+    ap.add_argument("--out", default="geometry_results")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
