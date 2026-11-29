@@ -158,6 +158,20 @@ Median center error in pixels, by visible fraction of the crater (synthetic circ
 - Refit spread did not flag bad fits on real masks (rank correlation with error −0.02, versus 0.41 on synthetic craters).
 - On the 498 unclipped craters, all methods fall between 2.4 and 2.5 px.
 
+### Held-Out Geometry Evaluation
+
+Following the validation experiments, the geometric localization methods were evaluated on predicted segmentation masks generated from the official SOMBench WAC test split of 100 lunar images containing 11,381 labeled craters.
+
+The trained model, detection thresholds, and evaluation parameters remained fixed. Predicted instance masks were exported to evaluate conventional centroid-based methods, circle and ellipse fitting, border-aware robust fitting, and clip-aware region fitting.
+
+The held-out experiments supported the findings observed during validation:
+
+- Border-aware geometric fitting achieved subpixel median localization error on ideal circular-mask controls.
+- On real clipped YOLO segmentation masks, conventional mask centroids outperformed the proposed geometric fitting methods.
+- Imperfect segmentation boundaries and sensitivity to short or distorted crater arcs limited geometric reconstruction accuracy.
+
+Detailed per-crater localization errors and summary statistics are provided in the `results/` directory.
+
 ### Limitations
 
 - Real-mask results use only the 20 validation images (69 clipped craters, 40 with accepted fits), a small sample.

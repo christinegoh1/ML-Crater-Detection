@@ -1,0 +1,49 @@
+{
+  "dataset": "nasa-ibm-ai4science/Sombench-WAC-Crater-Detection",
+  "evaluation_purpose": "Frozen final test, after validation tuning; no test-set tuning",
+  "timestamp_utc": "2026-11-29T15:52:03.461854+00:00",
+  "parameters": {
+    "split": "test",
+    "images_expected": 100,
+    "full_conf": 0.1,
+    "tiled_conf": 0.1,
+    "hybrid_tile_conf": 0.35,
+    "hybrid_tile_max_diameter": 24,
+    "tile_size": 256,
+    "tile_overlap": 0.5,
+    "tile_global_nms_iou": 0.5,
+    "hybrid_merge_mask_iou": 0.5,
+    "hybrid_merge_containment": 0.7,
+    "match_mask_iou": 0.5,
+    "image_size": 512,
+    "max_detections_per_image": 500,
+    "size_cutoffs_px": [
+      16,
+      48
+    ]
+  },
+  "image_preprocessing": "band 1 from TIFF, per-tile 2nd/98th percentile scaling to 8-bit PNG",
+  "checkpoint_and_data": {
+    "checkpoint": "/Users/Christine/Documents/ML Crater Detection/ML-Crater-Detection/runs/crater/baseline_smoke-2/weights/best.pt",
+    "checkpoint_sha256": "ba7ee6b55d2742793b7b519196240c29b323501a3d0986b7a42ff7048767b5d7",
+    "test_json_sha256": "caf72eac333d62f06041949c3b4e4db67672b273a96694e2ac329b096bc82dff",
+    "test_manifest_sha256": "dc9dd1cb5dc84914ace4c780641ceffcfedd3e2e79dcb439aad332e169fc00f1",
+    "test_dataset_check": {
+      "test_images": 100,
+      "test_labels": 11381,
+      "train_images_present": 100,
+      "val_images_present": 20,
+      "test_vs_train_val_overlap": 0,
+      "config_preserved": "/Users/Christine/Documents/ML Crater Detection/ML-Crater-Detection/data/wac_yolo/data.yaml"
+    }
+  },
+  "script_hashes": {
+    "evaluate.py": "86cd05748cf814eea3c8f09e45535f52c3486206e22be0b1759014df5ddcf7f2",
+    "evaluate_tiled.py": "e566ec82e313613aa1ad25d04495daab3fce76096c9bd704ee08e6e21735ca91",
+    "evaluate_hybrid.py": "4a19f680c1170ae196aa338c514115706759270d3f03fb8ba21357cee44065ff",
+    "compare_crater_methods.py": "c04653bd163b09e77125f3f4a06a9d9c6064b42ae814e4670b1a5b155c914eb1",
+    "prepare_data.py": "3521e492b00697be9ac6b7220c1a5c3a5144d494ca6af925da3532aca31866e0",
+    "prepare_test_data.py": "4dbc9a2cb8ebd4ee825383fcedae0bcca0c64012070748f948b1c02fd36df8bb"
+  },
+  "export_masks": true
+}
