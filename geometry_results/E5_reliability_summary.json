@@ -1,0 +1,13 @@
+{
+  "n_cal": 584,
+  "n_test": 584,
+  "threshold_spread_over_r": 0.02911951390171368,
+  "retained_fraction": 0.8065068493150684,
+  "median_err_all": 1.8681189263230187,
+  "median_err_retained": 1.6320836416602529,
+  "mean_err_all": 3.12160694142327,
+  "mean_err_retained": 2.471841782452382,
+  "spearman_spread_err": 0.4127715310449867,
+  "real_clipped_n_accepted": 40,
+  "real_spearman_spread_err": -0.019699812382739212
+}

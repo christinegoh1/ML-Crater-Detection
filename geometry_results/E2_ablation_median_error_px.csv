@@ -1,0 +1,15 @@
+method,shape,0.25,0.5,0.75,0.9,1.0
+A1 bbox midpoint,circle,25.903,18.823,10.468,5.379,0.264
+A2 mask centroid,circle,23.68,15.721,7.601,3.001,0.053
+B circle (all pts),circle,18.367,12.84,6.533,2.792,0.054
+C ellipse (all pts),circle,23.371,15.683,7.449,2.952,0.054
+D border-aware LS,circle,0.279,0.096,0.074,0.06,0.054
+E border-aware robust,circle,0.282,0.097,0.075,0.061,0.054
+F region fit (clip-aware),circle,0.158,0.092,0.069,0.062,0.052
+A1 bbox midpoint,ellipse,25.478,17.62,10.155,5.615,0.24
+A2 mask centroid,ellipse,23.553,14.998,7.358,3.113,0.054
+B circle (all pts),ellipse,18.338,12.012,6.304,2.874,0.055
+C ellipse (all pts),ellipse,23.557,14.803,7.244,3.068,0.054
+D border-aware LS,ellipse,2.633,2.155,1.399,0.64,0.056
+E border-aware robust,ellipse,2.65,2.158,1.522,0.769,0.057
+F region fit (clip-aware),ellipse,2.472,2.152,1.302,0.801,0.078

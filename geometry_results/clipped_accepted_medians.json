@@ -1,0 +1,18 @@
+{
+ "err_A1 bbox midpoint": 4.45,
+ "err_A2 mask centroid": 4.15,
+ "err_B circle (all pts)": 4.09,
+ "err_C ellipse (all pts)": 3.74,
+ "err_D border-aware LS": 13.79,
+ "err_E border-aware robust": 15.71,
+ "err_E0 robust, frame-edge filter only": 11.13,
+ "err_F region fit (clip-aware)": 9.23,
+ "ctrl_err_A1 bbox midpoint": 3.99,
+ "ctrl_err_A2 mask centroid": 2.55,
+ "ctrl_err_B circle (all pts)": 2.3,
+ "ctrl_err_C ellipse (all pts)": 2.56,
+ "ctrl_err_D border-aware LS": 0.07,
+ "ctrl_err_E border-aware robust": 0.07,
+ "ctrl_err_E0 robust, frame-edge filter only": 0.05,
+ "ctrl_err_F region fit (clip-aware)": 0.06
+}

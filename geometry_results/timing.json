@@ -1,0 +1,7 @@
+{
+  "mask_centroid_ms": 0.26910464000138745,
+  "circle_all_ms": 0.08413537999786058,
+  "ellipse_all_ms": 0.08906031999686093,
+  "border_aware_robust_ms": 1.8705671200041252,
+  "fit_plus_30_boot_ms": 32.15425086000323
+}

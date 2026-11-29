@@ -1,0 +1,31 @@
+block,method,target_fraction,accepted
+E1E2_circle,D border-aware LS,0.25,1.0
+E1E2_circle,D border-aware LS,0.5,0.99
+E1E2_circle,D border-aware LS,0.75,1.0
+E1E2_circle,D border-aware LS,0.9,1.0
+E1E2_circle,D border-aware LS,1.0,1.0
+E1E2_circle,E border-aware robust,0.25,1.0
+E1E2_circle,E border-aware robust,0.5,0.99
+E1E2_circle,E border-aware robust,0.75,1.0
+E1E2_circle,E border-aware robust,0.9,1.0
+E1E2_circle,E border-aware robust,1.0,1.0
+E1E2_circle,F region fit (clip-aware),0.25,1.0
+E1E2_circle,F region fit (clip-aware),0.5,1.0
+E1E2_circle,F region fit (clip-aware),0.75,1.0
+E1E2_circle,F region fit (clip-aware),0.9,1.0
+E1E2_circle,F region fit (clip-aware),1.0,1.0
+E1E2_ellipse,D border-aware LS,0.25,0.997
+E1E2_ellipse,D border-aware LS,0.5,0.983
+E1E2_ellipse,D border-aware LS,0.75,0.997
+E1E2_ellipse,D border-aware LS,0.9,1.0
+E1E2_ellipse,D border-aware LS,1.0,1.0
+E1E2_ellipse,E border-aware robust,0.25,0.997
+E1E2_ellipse,E border-aware robust,0.5,0.983
+E1E2_ellipse,E border-aware robust,0.75,0.997
+E1E2_ellipse,E border-aware robust,0.9,1.0
+E1E2_ellipse,E border-aware robust,1.0,1.0
+E1E2_ellipse,F region fit (clip-aware),0.25,1.0
+E1E2_ellipse,F region fit (clip-aware),0.5,1.0
+E1E2_ellipse,F region fit (clip-aware),0.75,1.0
+E1E2_ellipse,F region fit (clip-aware),0.9,1.0
+E1E2_ellipse,F region fit (clip-aware),1.0,1.0
