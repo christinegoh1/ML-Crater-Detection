@@ -1,0 +1,22 @@
+{
+  "method": "hybrid_full_plus_small_tiles",
+  "weights": "/Users/Christine/Documents/ML Crater Detection/ML-Crater-Detection/runs/crater/baseline_smoke-2/weights/best.pt",
+  "split": "val",
+  "full_conf": 0.1,
+  "tile_conf": 0.35,
+  "tile_max_diameter_original_px": 24.0,
+  "tile_size": 256,
+  "overlap": 0.5,
+  "tile_nms_iou": 0.5,
+  "merge_mask_iou": 0.5,
+  "merge_mask_containment": 0.7,
+  "imgsz": 512,
+  "mask_match_iou": 0.5,
+  "max_det_per_image": 500,
+  "notes": [
+    "All full-image predictions are retained first; small tiled candidates supplement them.",
+    "Tiled predictions are filtered by visible-mask equivalent diameter in original pixels.",
+    "This analysis uses the same fixed-threshold evaluation as evaluate.py; it is not mAP.",
+    "Test-set selection must follow validation-only model/threshold selection."
+  ]
+}
