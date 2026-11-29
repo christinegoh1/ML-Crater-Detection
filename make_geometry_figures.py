@@ -1,8 +1,8 @@
 """Figures A-E (+ the fitting-vs-segmentation figure) for the geometry study.
 
-Usage: python make_geometry_figures.py --geo results/geometry --real results/geometry/real_val \
+Usage: python make_geometry_figures.py --geo geometry_results --real geometry_results \
            --run runs/crater/evaluation_val_2
-Writes PNGs and a few summary CSV/JSON files into <geo>/figures/.
+Writes PNGs and a few summary CSV/JSON files into <geo>/.
 """
 from __future__ import annotations
 
@@ -307,12 +307,12 @@ def fig_e(real_df, run, fig_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--geo", default="results/geometry")
-    ap.add_argument("--real", default="results/geometry/real_val")
+    ap.add_argument("--geo", default="geometry_results")
+    ap.add_argument("--real", default="geometry_results")
     ap.add_argument("--run", default="runs/crater/evaluation_val_2")
     a = ap.parse_args()
     geo, real, run = Path(a.geo), Path(a.real), Path(a.run)
-    fig_dir = geo / "figures"
+    fig_dir = geo
     fig_dir.mkdir(parents=True, exist_ok=True)
     style()
     real_df = pd.read_csv(real / "per_crater_geometry.csv")
