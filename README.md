@@ -25,8 +25,8 @@ ML-Crater-Detection/
 ├── evaluate_geometry_real.py     # Center-estimation evaluation on real YOLO masks
 ├── make_geometry_figures.py      # Figures and summary tables for geometry results
 ├── requirements.txt              # Dependencies
-├── results/                      # Saved detection experiment summaries and plots
-├── geometry_results/             # Saved geometry experiment outputs, figures and tables
+├── results/                      # Detection results, held-out test summaries, test geometry outputs
+├── geometry_results/             # Validation/synthetic geometry outputs, figures and tables
 ├── data/                         # Downloaded/processed datasets (not committed)
 └── runs/                         # Training outputs and model weights (not committed)
 ```
@@ -95,7 +95,7 @@ We evaluated the three methods on **100 held-out lunar images** containing **11,
 
 **Key findings:** Tiled inference detected more small craters but produced substantially more false positives. Hybrid inference provided a compromise between recall and precision. Craters cut off by image boundaries remained challenging.
 
-The test metrics use fixed-threshold, one-to-one instance-mask matching at **IoU ≥ 0.50**; they are **not mAP**. The evaluation settings were chosen using validation data and then held fixed for the test split. See `results/final_test_comparison/` for saved results and settings.
+The test metrics use fixed-threshold, one-to-one instance-mask matching at **IoU ≥ 0.50**; they are **not mAP**. The evaluation settings were chosen using validation data and then held fixed for the test split. See `results/final_test_comparison/` and `results/final_test_with_masks/` for saved results and settings.
 
 ## Crater Center Estimation
 
@@ -131,13 +131,13 @@ python evaluate_geometry_real.py --run runs/crater/evaluation_val_2
 python make_geometry_figures.py
 ```
 
-Outputs are written to `geometry_results/`.
+Validation and synthetic outputs are written to `geometry_results/`. Held-out test outputs are in `results/geometry_test_standard/` and `results/geometry_test_tiled/`.
 
 ### Experiments
 
 - **Synthetic craters:** exact circles and mild ellipses cut to 100, 90, 75, 50 and 25% visible, with and without jagged rims.
 - **Perfect-circle control:** each matched crater's catalog circle, cut by its own tile frame, run through the same estimators. This separates fitting error from segmentation error.
-- **Real YOLO masks:** predicted masks matched to catalog craters at mask IoU ≥ 0.50; truth is the catalog circle center. Validation images only.
+- **Real YOLO masks:** predicted masks matched to catalog craters at mask IoU ≥ 0.50; truth is the catalog circle center. Thresholds were chosen on the validation images, and the held-out test split was evaluated afterwards with everything fixed.
 
 ### Results
 
@@ -153,10 +153,6 @@ Median center error in pixels, by visible fraction of the crater (synthetic circ
 
 - With jagged rims and missing arcs, the 50% cut goes from 15.2 px (centroid) to 1.8 px (border-aware fit).
 - With mild ellipses, a circle model leaves an error of about 2 px (15.0 px to 2.2 px at 50%).
-- **Real YOLO masks:** 567 matched craters in 20 validation images; 69 touch the frame, and 40 of those receive an accepted fit. On those 40, median error is 4.2 px for the mask centroid, 15.7 px for the border-aware fit and 9.2 px for the region fit. **No fitting method beats the mask centroid on real masks.**
-- The same fits reach 0.06 px on the perfect-circle control, so the code is sound. In the failures we inspected, real masks are cropped to the detection box and flatter than the catalog circle, so a short, jagged arc turns small edge errors into large center errors. This is a segmentation-quality problem.
-- Refit spread did not flag bad fits on real masks (rank correlation with error −0.02, versus 0.41 on synthetic craters).
-- On the 498 unclipped craters, all methods fall between 2.4 and 2.5 px.
 
 ### Held-Out Geometry Evaluation
 
@@ -164,26 +160,37 @@ Following the validation experiments, the geometric localization methods were ev
 
 The trained model, detection thresholds, and evaluation parameters remained fixed. Predicted instance masks were exported to evaluate conventional centroid-based methods, circle and ellipse fitting, border-aware robust fitting, and clip-aware region fitting.
 
-The held-out experiments supported the findings observed during validation:
+Median center error (px) on craters that touch the frame and receive an accepted fit:
+
+| Masks | Matched craters | Touch frame | Accepted fits | Mask centroid | Circle fit | Border-aware fit | Region fit |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Standard (full image), YOLO masks | 3,921 | 492 | 218 | 3.7 | 3.8 | 11.9 | 8.1 |
+| Standard, perfect-circle control | | | 218 | 1.9 | 1.8 | 0.07 | 0.07 |
+| Tiled, YOLO masks | 4,811 | 613 | 344 | 2.8 | 3.1 | 7.7 | 6.3 |
+| Tiled, perfect-circle control | | | 344 | 1.3 | 1.2 | 0.08 | 0.08 |
+
+The held-out experiments supported the findings observed during validation (567 matched craters in 20 images; 69 touch the frame, 40 with accepted fits):
 
 - Border-aware geometric fitting achieved subpixel median localization error on ideal circular-mask controls.
-- On real clipped YOLO segmentation masks, conventional mask centroids outperformed the proposed geometric fitting methods.
-- Imperfect segmentation boundaries and sensitivity to short or distorted crater arcs limited geometric reconstruction accuracy.
+- **On real clipped YOLO segmentation masks, conventional mask centroids outperformed the proposed geometric fitting methods.**
+- In the failures we inspected, real masks are cropped to the detection box and flatter than the catalog circle, so a short, jagged arc turns small edge errors into large center errors. This is a segmentation-quality problem, not a fitting-code problem.
+- Refit spread did not flag bad fits on real masks (rank correlation with error 0.01 on test and −0.02 on validation, versus 0.41 on synthetic craters).
+- On unclipped craters (3,429 with standard masks) all methods fall at about 2.3 px, which reflects the approximate catalog labels.
 
 Detailed per-crater localization errors and summary statistics are provided in the `results/` directory.
 
 ### Limitations
 
-- Real-mask results use only the 20 validation images (69 clipped craters, 40 with accepted fits), a small sample.
-- The test split has not been used for center estimation. To evaluate it, save the test-run predicted masks, then run `evaluate_geometry_real.py --run <test run dir> --out geometry_results_test --threshold <value chosen on validation>`.
-- The circle model leaves a floor of about 2 px on elliptical craters.
+- The perfect-circle control and the synthetic tests use circles; the circle model leaves a floor of about 2 px on elliptical craters.
+- Labels are catalog-derived circles, so the "true" center is itself approximate.
+- Accepted fits are a subset of the clipped craters; rejected fits are not scored.
 
 ### Future work
 
 - Train and export masks that are not cropped to the detection box, and score center error at the frame.
 - Re-detect clipped craters in a shifted window so they appear whole, then compare with the border-aware fit.
-- Learn a correction for the residual center offset (needs far more clipped craters).
-- Fit ellipses and real rims, and run the held-out test split with the threshold frozen.
+- Learn a correction for the residual center offset (needs more clipped craters).
+- Fit ellipses and test against traced crater rims instead of catalog circles.
 
 ## Dataset
 
